@@ -1,0 +1,39 @@
+services:
+  jenkins:
+    build: ./jenkins
+    container_name: jenkins
+    user: root
+    restart: unless-stopped
+    ports: ["8080:8080"]
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [devops-net]
+
+  nexus:
+    image: sonatype/nexus3
+    container_name: nexus
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+      - "8083:8083"
+    volumes:
+      - nexus_data:/nexus-data
+    networks: [devops-net]
+
+  nginx:
+    image: nginx:stable-alpine
+    container_name: nginx
+    restart: unless-stopped
+    ports: ["80:80"]
+    volumes:
+      - ../nginx/conf.d:/etc/nginx/conf.d:ro
+    networks: [devops-net]
+
+volumes:
+  jenkins_home:
+  nexus_data:
+
+networks:
+  devops-net:
+    name: devops-net

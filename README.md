@@ -458,11 +458,3 @@ Contributions are welcome.
 2. Create a focused feature branch.
 3. Make your changes and test the Docker Compose stack.
 4. Open a pull request describing the problem, implementation, and verification.
-
-Please keep changes scoped, do not commit generated dependencies or secrets, and validate Compose files before opening a pull request.
-
----
-
-## License
-
-No license file is currently included in this repository. Add a `LICENSE` file before publishing if you want to grant reuse permissions; otherwise, contributors and users should assume that the source is subject to the repository owner's copyright.
